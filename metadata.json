@@ -1,0 +1,6 @@
+{
+  "name": "FARUSAT",
+  "description": "Minimalist, professional website for FARUSAT - premier Nigerian construction, block moulding, cement sales, building materials, and site engineering company.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
