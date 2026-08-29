@@ -8,9 +8,10 @@ interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultService?: string;
+  initialScope?: string;
 }
 
-export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, defaultService }) => {
+export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, defaultService, initialScope }) => {
   const [state, handleSubmit] = useForm('myeyzgaa');
 
   const [formData, setFormData] = useState<QuoteRequest>({
@@ -19,7 +20,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     email: '',
     serviceCategory: defaultService || SERVICES[0].title,
     projectLocation: '',
-    quantityOrScope: '',
+    quantityOrScope: initialScope || '',
     notes: ''
   });
 
@@ -28,6 +29,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
       setFormData(prev => ({ ...prev, serviceCategory: defaultService }));
     }
   }, [defaultService]);
+
+  useEffect(() => {
+    if (initialScope) {
+      setFormData(prev => ({ ...prev, quantityOrScope: initialScope }));
+    }
+  }, [initialScope]);
 
   if (!isOpen) return null;
 

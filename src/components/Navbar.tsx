@@ -13,6 +13,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   const navLinks = [
     { label: 'Home', href: '#hero-section' },
     { label: 'Services', href: '#services' },
+    { label: 'Price Estimator', href: '#estimator' },
     { label: 'About Us', href: '#about' },
     { label: 'Contact & Depots', href: '#contact' },
   ];

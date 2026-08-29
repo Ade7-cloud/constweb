@@ -88,6 +88,12 @@ export const Footer: React.FC = () => {
               Core Services
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+              <li>
+                <a href="#estimator" className="hover:text-[#FF5500] text-[#FF5500] font-bold transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-[#FF5500] inline-block"></span>
+                  Materials & Cost Estimator Desk
+                </a>
+              </li>
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <a href="#services" className="hover:text-[#FF5500] transition-colors flex items-center gap-2">

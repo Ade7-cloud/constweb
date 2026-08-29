@@ -130,6 +130,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuote })
                   <ArrowRight className="w-4 h-4 text-slate-950 stroke-[3]" />
                 </button>
                 <a
+                  href="#estimator"
+                  className="px-6 py-4 border-2 border-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider hover:border-[#FF5500] hover:text-[#FF5500] transition-colors flex items-center gap-1.5 bg-slate-800/80"
+                  id="services-to-estimator-btn"
+                >
+                  <span>Calculate Material Costs</span>
+                  <span>&darr;</span>
+                </a>
+                <a
                   href={COMPANY_INFO.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"

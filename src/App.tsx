@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
+import { MaterialEstimator } from './components/MaterialEstimator';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -12,9 +13,17 @@ import { COMPANY_INFO } from './data/companyData';
 export default function App() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
+  const [quoteScope, setQuoteScope] = useState<string | undefined>(undefined);
 
-  const handleOpenQuote = (service?: string) => {
+  const handleOpenQuote = (service?: string, customScope?: string) => {
     setSelectedService(service);
+    setQuoteScope(customScope);
+    setIsQuoteModalOpen(true);
+  };
+
+  const handleOpenQuoteWithEstimate = (estimateSummary: string, category?: string) => {
+    setSelectedService(category || 'Materials & Engineering Estimate');
+    setQuoteScope(estimateSummary);
     setIsQuoteModalOpen(true);
   };
 
@@ -29,24 +38,31 @@ export default function App() {
         {/* 1. Hero Banner with Real High-Res Photography */}
         <Hero onOpenQuote={handleOpenQuote} />
 
-        {/* 2. Four Core Services (Image-Driven & Technical Specs) */}
+        {/* 2. Four Core Services (Image-Driven & Technical Specs & Quote Requests) */}
         <ServicesSection onOpenQuote={handleOpenQuote} />
 
-        {/* 3. About Us & Standards */}
+        {/* 3. Materials & Workforce Cost Estimator / Calculator */}
+        <MaterialEstimator onOpenQuoteWithEstimate={handleOpenQuoteWithEstimate} />
+
+        {/* 4. About Us & Standards */}
         <AboutSection />
 
-        {/* 4. Contact & Depots */}
+        {/* 5. Contact & Depots */}
         <ContactSection initialService={selectedService} />
       </main>
 
-      {/* 5. Footer */}
+      {/* 6. Footer */}
       <Footer />
 
       {/* Fast Interactive Quote Modal */}
       <QuoteModal
         isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
+        onClose={() => {
+          setIsQuoteModalOpen(false);
+          setQuoteScope(undefined);
+        }}
         defaultService={selectedService}
+        initialScope={quoteScope}
       />
 
       {/* Mobile Floating Quick Action Bar for Site Dispatch (WhatsApp & Quote only) */}
