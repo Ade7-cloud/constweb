@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, ArrowRight, ShieldCheck, PhoneCall, ChevronRight } from 'lucide-react';
+import { Check, ArrowRight, MessageSquare, ChevronRight } from 'lucide-react';
 import { SERVICES, COMPANY_INFO } from '../data/companyData';
 
 interface ServicesSectionProps {
@@ -18,7 +18,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuote })
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16 border-b-2 border-slate-800 pb-8">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+            <h2 className="font-black text-[25px] text-white tracking-tight leading-snug">
               Materials, Manufacturing & Site Engineering.
             </h2>
           </div>
@@ -130,11 +130,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuote })
                   <ArrowRight className="w-4 h-4 text-slate-950 stroke-[3]" />
                 </button>
                 <a
-                  href={`tel:${COMPANY_INFO.phonePrimary.replace(/\s+/g, '')}`}
+                  href={COMPANY_INFO.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="px-6 py-4 border-2 border-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider hover:border-[#FF5500] hover:text-[#FF5500] transition-colors flex items-center gap-1.5 bg-slate-800/80"
                 >
-                  <PhoneCall className="w-3.5 h-3.5 text-[#FF5500]" />
-                  <span>Call Supply Desk</span>
+                  <MessageSquare className="w-3.5 h-3.5 text-[#FF5500]" />
+                  <span>WhatsApp Inquiries</span>
                 </a>
               </div>
             </div>

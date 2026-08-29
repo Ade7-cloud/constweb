@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, Send, MessageSquare } from 'lucide-react';
+import { X, CheckCircle2, Send, MessageSquare, Loader2 } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
 import { SERVICES } from '../data/companyData';
 import { QuoteRequest } from '../types';
 
@@ -10,6 +11,8 @@ interface QuoteModalProps {
 }
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, defaultService }) => {
+  const [state, handleSubmit] = useForm('myeyzgaa');
+
   const [formData, setFormData] = useState<QuoteRequest>({
     fullName: '',
     phoneNumber: '',
@@ -20,8 +23,6 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     notes: ''
   });
 
-  const [isSuccess, setIsSuccess] = useState(false);
-
   useEffect(() => {
     if (defaultService) {
       setFormData(prev => ({ ...prev, serviceCategory: defaultService }));
@@ -30,14 +31,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.phoneNumber) return;
-    setIsSuccess(true);
-  };
-
   const handleClose = () => {
-    setIsSuccess(false);
     onClose();
   };
 
@@ -62,7 +56,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
           <X className="w-5 h-5" />
         </button>
 
-        {isSuccess ? (
+        {state.succeeded ? (
           <div className="py-8 text-center space-y-4" id="modal-success-content">
             <div className="w-16 h-16 bg-[#FF5500] text-slate-950 flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
@@ -71,7 +65,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
               Quote Request Logged
             </h3>
             <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-              Our site supply desk has logged your request for <strong className="text-white">{formData.serviceCategory}</strong>. We will reach out to <strong className="text-white">{formData.phoneNumber}</strong> within 30 minutes with official delivery rates.
+              Our site supply desk has received your request for <strong className="text-white">{formData.serviceCategory}</strong>. We will reach out to <strong className="text-white">{formData.phoneNumber}</strong> within 30 minutes with official delivery rates.
             </p>
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
               <a
@@ -103,6 +97,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input type="hidden" name="_subject" value="New Fast Quote Request - FARUSAT" />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black uppercase tracking-wider text-slate-300 mb-1">
@@ -110,12 +106,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                   </label>
                   <input
                     type="text"
+                    name="name"
                     required
                     placeholder="e.g. Arc. Chidi Okafor"
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     className="w-full p-2.5 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                   />
+                  <ValidationError prefix="Name" field="name" errors={state.errors} className="text-xs text-red-400 mt-1" />
                 </div>
                 <div>
                   <label className="block text-xs font-black uppercase tracking-wider text-slate-300 mb-1">
@@ -123,12 +121,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                   </label>
                   <input
                     type="tel"
+                    name="phone"
                     required
                     placeholder="e.g. 0803 892 4410"
                     value={formData.phoneNumber}
                     onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                     className="w-full p-2.5 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                   />
+                  <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-xs text-red-400 mt-1" />
                 </div>
               </div>
 
@@ -138,6 +138,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                     Service Required
                   </label>
                   <select
+                    name="service"
                     value={formData.serviceCategory}
                     onChange={(e) => setFormData({ ...formData, serviceCategory: e.target.value })}
                     className="w-full p-2.5 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
@@ -154,12 +155,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                   </label>
                   <input
                     type="text"
+                    name="location"
                     required
-                    placeholder="e.g. Ikeja, Lagos / Gwarinpa, Abuja"
+                    placeholder="e.g. Offa Garage / Osin Ita-Elepa, Ilorin"
                     value={formData.projectLocation}
                     onChange={(e) => setFormData({ ...formData, projectLocation: e.target.value })}
                     className="w-full p-2.5 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                   />
+                  <ValidationError prefix="Location" field="location" errors={state.errors} className="text-xs text-red-400 mt-1" />
                 </div>
               </div>
 
@@ -169,12 +172,19 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                 </label>
                 <input
                   type="text"
+                  name="scope"
                   placeholder="e.g. 3,000 vibrated 9-inch blocks OR 500 bags Dangote cement"
                   value={formData.quantityOrScope}
                   onChange={(e) => setFormData({ ...formData, quantityOrScope: e.target.value })}
                   className="w-full p-2.5 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                 />
               </div>
+
+              {state.errors && Object.keys(state.errors).length > 0 && (
+                <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-xs">
+                  There was an issue sending your quote request. Please retry or message us directly via WhatsApp.
+                </div>
+              )}
 
               <div className="pt-3 flex items-center justify-between gap-3">
                 <button
@@ -186,10 +196,20 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3.5 bg-[#FF5500] text-slate-950 text-xs uppercase font-black tracking-wider hover:bg-[#E64D00] transition-all flex items-center gap-1.5 shadow-sm"
+                  disabled={state.submitting}
+                  className="px-6 py-3.5 bg-[#FF5500] text-slate-950 text-xs uppercase font-black tracking-wider hover:bg-[#E64D00] disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-sm"
                 >
-                  <Send className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
-                  <span>Submit For Rapid Quote</span>
+                  {state.submitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-950" />
+                      <span>Sending Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5 text-slate-950 stroke-[2.5]" />
+                      <span>Submit For Rapid Quote</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>
@@ -200,3 +220,4 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     </div>
   );
 };
+

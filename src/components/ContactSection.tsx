@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, MessageSquare, Send, CheckCircle2, Copy, Check, Clock } from 'lucide-react';
+import { Mail, MessageSquare, Send, CheckCircle2, Copy, Check, Clock, Loader2 } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
 import { COMPANY_INFO, SERVICES } from '../data/companyData';
 import { QuoteRequest } from '../types';
 
@@ -9,6 +10,8 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, initialMessage }) => {
+  const [state, handleSubmit] = useForm('myeyzgaa');
+
   const [formData, setFormData] = useState<QuoteRequest>({
     fullName: '',
     phoneNumber: '',
@@ -19,16 +22,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
     notes: ''
   });
 
-  const [submitted, setSubmitted] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.phoneNumber) return;
-    
-    // Simulate instantaneous clean submission confirmation
-    setSubmitted(true);
-  };
 
   const handleCopyPhone = () => {
     navigator.clipboard.writeText(COMPANY_INFO.phonePrimary);
@@ -49,7 +43,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
         
         {/* Header */}
         <div className="max-w-3xl mb-12">
-          <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+          <h2 className="font-black text-[25px] text-white tracking-tight leading-snug">
             Speak Directly with Our Site Logistics & Supply Desk.
           </h2>
           <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed font-normal">
@@ -145,7 +139,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                 </p>
               </div>
 
-              {submitted ? (
+              {state.succeeded ? (
                 <div className="py-12 text-center space-y-4" id="form-success-state">
                   <div className="w-16 h-16 bg-[#FF5500] text-slate-950 flex items-center justify-center mx-auto shadow-sm">
                     <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
@@ -154,7 +148,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                     Inquiry Received Successfully
                   </h4>
                   <p className="text-sm text-slate-300 max-w-md mx-auto">
-                    Thank you, <strong className="text-white">{formData.fullName}</strong>. Our site logistics officer will contact you at <strong className="text-white">{formData.phoneNumber}</strong> within 30 minutes with an official quote and delivery timeframe.
+                    Thank you, <strong className="text-white">{formData.fullName}</strong>. Our site logistics officer has received your request and will contact you at <strong className="text-white">{formData.phoneNumber}</strong> within 30 minutes with an official quote and delivery timeframe.
                   </p>
                   
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
@@ -167,16 +161,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                       <MessageSquare className="w-4 h-4 text-slate-950" />
                       <span>Speed Up on WhatsApp</span>
                     </a>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="px-6 py-3.5 border-2 border-slate-700 text-slate-200 font-bold text-xs uppercase tracking-wider hover:border-[#FF5500] hover:text-[#FF5500] transition-colors"
-                    >
-                      Submit Another Inquiry
-                    </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" id="materials-quote-form">
+                  <input type="hidden" name="_subject" value="New Supply & Quote Request - FARUSAT" />
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -185,6 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                       </label>
                       <input
                         type="text"
+                        name="name"
                         required
                         placeholder="e.g. Engr. Babatunde Adeyemi"
                         value={formData.fullName}
@@ -192,14 +182,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                         className="w-full p-3 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                         id="input-name"
                       />
+                      <ValidationError prefix="Name" field="name" errors={state.errors} className="text-xs text-red-400 mt-1" />
                     </div>
 
                     <div>
                       <label className="block text-xs font-black uppercase tracking-wider text-slate-300 mb-1">
-                        Phone Number (Call / WhatsApp) *
+                        Phone Number (WhatsApp / Contact) *
                       </label>
                       <input
                         type="tel"
+                        name="phone"
                         required
                         placeholder="e.g. 0803 123 4567"
                         value={formData.phoneNumber}
@@ -207,6 +199,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                         className="w-full p-3 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                         id="input-phone"
                       />
+                      <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-xs text-red-400 mt-1" />
                     </div>
                   </div>
 
@@ -216,6 +209,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                         Primary Service Needed *
                       </label>
                       <select
+                        name="service"
                         value={formData.serviceCategory}
                         onChange={(e) => setFormData({ ...formData, serviceCategory: e.target.value })}
                         className="w-full p-3 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
@@ -236,13 +230,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                       </label>
                       <input
                         type="text"
+                        name="location"
                         required
-                        placeholder="e.g. Lekki Phase 1, Lagos / Guzape, Abuja"
+                        placeholder="e.g. Offa Garage / Osin Ita-Elepa, Ilorin"
                         value={formData.projectLocation}
                         onChange={(e) => setFormData({ ...formData, projectLocation: e.target.value })}
                         className="w-full p-3 border-2 border-slate-800 bg-slate-900 text-sm text-white font-medium focus:outline-none focus:border-[#FF5500]"
                         id="input-location"
                       />
+                      <ValidationError prefix="Location" field="location" errors={state.errors} className="text-xs text-red-400 mt-1" />
                     </div>
                   </div>
 
@@ -252,6 +248,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                     </label>
                     <input
                       type="text"
+                      name="scope"
                       placeholder="e.g. 2,500 units of 9-inch blocks OR 300 bags Dangote cement OR 2 masons + 4 labourers"
                       value={formData.quantityOrScope}
                       onChange={(e) => setFormData({ ...formData, quantityOrScope: e.target.value })}
@@ -266,6 +263,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                     </label>
                     <textarea
                       rows={3}
+                      name="notes"
                       placeholder="Special offloading access requirements, preferred delivery dates, or specific engineering requirements..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -274,15 +272,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService, 
                     />
                   </div>
 
+                  {state.errors && Object.keys(state.errors).length > 0 && (
+                    <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-xs">
+                      There was a problem submitting your request. Please try again or message us directly on WhatsApp.
+                    </div>
+                  )}
+
                   {/* High-Converting Safety Orange CTA */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto px-8 py-4 bg-[#FF5500] text-slate-950 font-black text-xs uppercase tracking-wider hover:bg-[#E64D00] transition-all flex items-center justify-center gap-2 shadow-sm"
+                      disabled={state.submitting}
+                      className="w-full sm:w-auto px-8 py-4 bg-[#FF5500] text-slate-950 font-black text-xs uppercase tracking-wider hover:bg-[#E64D00] disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-sm"
                       id="btn-submit-quote"
                     >
-                      <Send className="w-4 h-4 text-slate-950 stroke-[2.5]" />
-                      <span>Submit Quote Request</span>
+                      {state.submitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                          <span>Submitting Quote Request...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4 text-slate-950 stroke-[2.5]" />
+                          <span>Submit Quote Request</span>
+                        </>
+                      )}
                     </button>
 
                     <a

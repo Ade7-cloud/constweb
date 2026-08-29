@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Home } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
+import { FarusatLogo } from './FarusatLogo';
 
 interface NavbarProps {
   onOpenQuote: (defaultService?: string) => void;
@@ -10,29 +11,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { label: 'Home', href: '#hero-section' },
     { label: 'Services', href: '#services' },
     { label: 'About Us', href: '#about' },
     { label: 'Contact & Depots', href: '#contact' },
   ];
+
+  const handleScrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-slate-900 border-b-2 border-slate-800 text-white" id="main-header">
       {/* Main navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-3 group" id="brand-logo-link">
-            <div className="w-10 h-10 bg-[#FF5500] text-slate-950 flex items-center justify-center font-black text-xl tracking-tighter">
-              F
-            </div>
-            <div>
-              <div className="font-black text-xl sm:text-2xl text-white leading-none tracking-tight">
-                FARUSAT
-              </div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 mt-1">
-                Nigeria Limited • {COMPANY_INFO.rcNumber}
-              </div>
-            </div>
+          {/* Brand Logo / Home Button */}
+          <a
+            href="#hero-section"
+            onClick={handleScrollToTop}
+            className="flex items-center group py-1 bg-transparent hover:opacity-90 transition-opacity"
+            id="brand-logo-link"
+            aria-label="FARUSAT Construction Co. - Return to Home"
+          >
+            <FarusatLogo variant="horizontal" size="md" theme="dark" />
           </a>
 
           {/* Desktop Nav Links */}
@@ -41,10 +44,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-bold tracking-wide text-slate-300 hover:text-[#FF5500] transition-colors py-2"
+                onClick={link.href === '#hero-section' ? handleScrollToTop : undefined}
+                className="text-sm font-bold tracking-wide text-slate-300 hover:text-[#FF5500] transition-colors py-2 flex items-center gap-1.5"
                 id={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
-                {link.label}
+                {link.label === 'Home' && <Home className="w-3.5 h-3.5 text-[#FF5500]" />}
+                <span>{link.label}</span>
               </a>
             ))}
           </nav>

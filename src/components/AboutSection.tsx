@@ -9,7 +9,7 @@ export const AboutSection: React.FC = () => {
         
         {/* Top Header */}
         <div className="max-w-4xl mb-16 pb-8 border-b-2 border-slate-800">
-          <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+          <h2 className="font-black text-[25px] text-white tracking-tight leading-snug">
             A Culture of Structural Strength & Complete Reliability.
           </h2>
         </div>

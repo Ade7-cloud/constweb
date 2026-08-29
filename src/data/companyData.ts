@@ -4,8 +4,10 @@ import blockImg from '../assets/images/block_moulding_1787832096801.jpg';
 import cementImg from '../assets/images/cement_supply_1787832111945.jpg';
 import materialsImg from '../assets/images/building_materials_1787832135385.jpg';
 import engineersImg from '../assets/images/engineers_site_1787832151835.jpg';
+import logoImg from '../assets/images/farusat_official_logo_1787999899851.jpg';
 
 export const IMAGES = {
+  logo: logoImg,
   hero: heroImg,
   blockMoulding: blockImg,
   cementSupply: cementImg,
@@ -26,19 +28,14 @@ export const COMPANY_INFO = {
   email: "abdulganiyufaruqadeshina@gmail.com",
   depots: [
     {
-      title: "Lagos Main Yard & Plant",
-      address: "Km 18, Lekki-Epe Expressway, Adjacent Chevron Toll, Lagos State",
-      focus: "Block Moulding Plant, Cement Distribution & Materials Yard"
+      title: "Offa Garage Depot & Yard",
+      address: "Offa Garage, Ilorin, Kwara State",
+      focus: "Block Moulding Plant, Direct Cement Distribution & Building Materials"
     },
     {
-      title: "Ikorodu Production Facility",
-      address: "Industrial Axis, Sagamu-Ikorodu Road, Ikorodu, Lagos State",
-      focus: "Automated Vibrating Machines & Paver Moulding Hub"
-    },
-    {
-      title: "Abuja Regional Depot",
-      address: "Plot 88, Idu Industrial Area Phase 1, Abuja FCT",
-      focus: "Northern Distribution Hub & Engineering Site Offices"
+      title: "Osin Ita-Elepa Operational Hub",
+      address: "Osin, Ita-Elepa, Ilorin, Kwara State",
+      focus: "Vibrated Blocks Production, Aggregates & Construction Operations"
     }
   ],
   stats: [

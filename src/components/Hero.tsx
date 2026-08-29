@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import { COMPANY_INFO, IMAGES } from '../data/companyData';
 
 interface HeroProps {
@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
         
         {/* Top Header Text */}
         <div className="max-w-4xl space-y-6">
-          <h1 className="font-black text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.06] tracking-tight" id="hero-title">
+          <h1 className="font-black text-[30px] text-white leading-tight tracking-tight" id="hero-title">
             Precision Block Moulding & Direct Supply Across Nigeria.
           </h1>
 
@@ -33,12 +33,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
             </button>
 
             <a
-              href={`tel:${COMPANY_INFO.phonePrimary.replace(/\s+/g, '')}`}
+              href={COMPANY_INFO.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 border-2 border-slate-700 text-slate-200 text-xs font-black uppercase tracking-wider hover:border-[#FF5500] hover:text-[#FF5500] transition-colors flex items-center gap-2 bg-slate-800/80"
-              id="hero-call-link"
+              id="hero-whatsapp-link"
             >
-              <PhoneCall className="w-4 h-4 text-[#FF5500]" />
-              <span>Call Supply Desk</span>
+              <MessageSquare className="w-4 h-4 text-[#FF5500]" />
+              <span>WhatsApp Message</span>
             </a>
 
             <a

@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp, MessageSquare, Linkedin, Instagram, Facebook, Twitter } from 'lucide-react';
+import { ArrowUp, MessageSquare, Linkedin, Instagram, Facebook, Twitter, Home } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/companyData';
+import { FarusatLogo } from './FarusatLogo';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -16,19 +17,17 @@ export const Footer: React.FC = () => {
           
           {/* Brand Col / Col 4 */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#FF5500] text-slate-950 flex items-center justify-center font-black text-xl">
-                F
-              </div>
-              <div>
-                <div className="font-black text-2xl text-white tracking-tight">
-                  FARUSAT
-                </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FF5500]">
-                  Nigeria Limited • {COMPANY_INFO.rcNumber}
-                </div>
-              </div>
-            </div>
+            <a
+              href="#hero-section"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
+              className="flex items-center group inline-flex bg-transparent hover:opacity-90 transition-opacity"
+              aria-label="FARUSAT Construction Co. - Back to top"
+            >
+              <FarusatLogo variant="horizontal" size="lg" theme="dark" />
+            </a>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
               Standard-compliant sandcrete block moulding, factory-direct cement distribution, structural aggregates, and certified site engineers & labourers across Nigeria.
@@ -106,18 +105,12 @@ export const Footer: React.FC = () => {
               Operational Hubs
             </div>
             <div className="space-y-3 text-xs text-slate-300">
-              <div>
-                <strong className="text-white block font-bold">Lekki-Epe Main Plant:</strong>
-                Km 18 Lekki-Epe Expressway, Adjacent Chevron Toll, Lagos.
-              </div>
-              <div>
-                <strong className="text-white block font-bold">Ikorodu Yard:</strong>
-                Sagamu-Ikorodu Industrial Road, Lagos.
-              </div>
-              <div>
-                <strong className="text-white block font-bold">Abuja Regional Hub:</strong>
-                Plot 88, Idu Industrial Area Phase 1, Abuja FCT.
-              </div>
+              {COMPANY_INFO.depots.map((depot, idx) => (
+                <div key={idx}>
+                  <strong className="text-white block font-bold">{depot.title}:</strong>
+                  {depot.address}
+                </div>
+              ))}
             </div>
           </div>
 
